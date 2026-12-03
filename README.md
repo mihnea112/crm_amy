@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Amy Foundation – Sponsor CRM (demo)
 
-## Getting Started
+Next.js 16 app in Amy Foundation's brand (green `#6CC24A`, black, Mukta Malar, logo from amyfoundation.co.za).
 
-First, run the development server:
+## Run
+    npm install
+    npm run dev   # http://localhost:3000
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Login: `kevin@amy.demo`, `thandi@amy.demo` or `pieter@amy.demo`. The password is `DEMO_PASSWORD` in `.env.local` (default `amy-demo`).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Modules
+- **Dashboard**: pipeline value, SA vs international split (target above 30%), monthly goal, hottest leads.
+- **Leads pipeline**: drag-and-drop Kanban with a lead drawer (owner, value, programme, activity log).
+- **AI Prospect Finder**: Gemini plus Google Search grounding finds real companies, trusts and philanthropists, scores fit, and drafts outreach emails.
+- **Donor engagement**: monthly goal bar, Cape Town Cycle Tour scoreboard, and 3/6/12-month thank-you badges.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## AI
+Put a free key from https://aistudio.google.com in `.env.local` as `GEMINI_API_KEY`. Model defaults to `gemini-3.5-flash-lite` (set `GEMINI_MODEL` to change it). Without a key the finder returns demo results. If the key has no Google Search grounding quota (free tier), it falls back to the model's own knowledge and shows a warning.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Limitations
+All data is fictional mock data (`src/lib/data.ts`). Edits are saved in browser localStorage. Auth is cookie-based and only suitable for a demo. Move to a real database and auth before real donor data goes in.
